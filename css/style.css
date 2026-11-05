@@ -1,0 +1,577 @@
+header {
+  height: 120px;
+  background-color: #333;
+  color: white;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+header h1 {
+  margin: 0;
+  font-size: 32px;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Main content layout */
+#main-content {
+  display: flex;
+  gap: 20px;
+  align-items: stretch;
+}
+
+/* Login */
+#login {
+  width: 30%;
+  background-color: white;
+  padding: 20px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+}
+
+/* Login form */
+#login form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+#login input {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+#login button {
+  padding: 10px;
+  background-color: #333;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/* Account links */
+.login-links {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 15px;
+}
+
+.login-links a {
+  color: #333;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.login-links a:hover {
+  text-decoration: underline;
+}
+
+/* Registration popup */
+#register-popup {
+  width: 350px;
+  padding: 25px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+}
+
+/* Popup background overlay */
+#register-popup::backdrop {
+  background-color: rgba(0, 0, 0, 0.6);
+}
+
+/* Registration form */
+#register-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+#register-form input {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+#register-form button {
+  padding: 10px;
+  background-color: #333;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/* Forgot password popup */
+#forgot-password-popup {
+  width: 350px;
+  padding: 25px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+}
+
+#forgot-password-popup::backdrop {
+  background-color: rgba(0, 0, 0, 0.6);
+}
+
+#forgot-password-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+#forgot-password-form input {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.popup-buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.popup-buttons button {
+  flex: 1;
+  padding: 10px;
+  background-color: #333;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+
+
+
+
+/* Welcome blurb */
+#welcome {
+  flex: 1;
+  background-color: white;
+  padding: 20px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+}
+
+/* Bottom carousel */
+#carousel {
+  margin-top: 20px;
+  background-color: white;
+  padding: 20px;
+}
+
+/* Inventory actions */
+#inventory-actions {
+  margin: 20px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* Action buttons */
+.action-button {
+  display: inline-block;
+  padding: 10px 20px;
+  background-color: #333;
+  color: white;
+  text-decoration: none;
+  border-radius: 5px;
+}
+
+.action-button:hover {
+  background-color: #555;
+}
+
+/* Inventory area */
+#inventory-list {
+  margin: 20px;
+}
+
+/* Floating Action Button (+ Button) */
+.fab-button {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 60px;
+  height: 60px;
+  background-color: #333;
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 36px;
+  text-decoration: none;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+.fab-button:hover {
+  background-color: #555;
+  transform: scale(1.05);
+}
+
+/* Register Piece Container & Search Bar */
+#register-piece-container {
+  max-width: 600px;
+  margin: 30px auto;
+  background-color: white;
+  padding: 30px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+}
+
+#register-piece-container h2 {
+  margin-top: 0;
+  margin-bottom: 20px;
+  text-align: left;
+}
+
+#search-section {
+  margin-bottom: 25px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  text-align: left;
+}
+
+#search-section label {
+  font-weight: bold;
+  font-size: 14px;
+  color: #333;
+}
+
+.search-bar-wrapper {
+  display: flex;
+  gap: 10px;
+}
+
+.search-bar-wrapper input {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.search-bar-wrapper button {
+  padding: 10px 20px;
+  background-color: #333;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.search-bar-wrapper button:hover {
+  background-color: #555;
+}
+
+/* Left-Aligned Register Piece Form */
+#register-piece-form {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 15px;
+}
+
+.form-group {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  text-align: left;
+}
+
+.form-group label {
+  font-weight: bold;
+  font-size: 14px;
+  color: #333;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-sizing: border-box;
+}
+
+#register-piece-form button[type="submit"] {
+  margin-top: 10px;
+  cursor: pointer;
+}
+
+/* Container & 2-Column Split */
+#register-piece-container {
+  max-width: 900px;
+  margin: 30px auto;
+  background-color: white;
+  padding: 30px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+}
+
+.piece-registration-layout {
+  display: flex;
+  gap: 30px;
+  align-items: flex-start;
+}
+
+#register-piece-form {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 15px;
+}
+
+/* Right Column: Color Tracker */
+#color-quantities-section {
+  flex: 1;
+  background-color: #f9f9f9;
+  padding: 20px;
+  border: 1px solid #eee;
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+#color-quantities-section h3 {
+  margin-top: 0;
+  margin-bottom: 5px;
+}
+
+/* Color Search Input Row */
+.color-search-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.color-swatch {
+  width: 32px;
+  height: 32px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background-color: #eee;
+  flex-shrink: 0;
+}
+
+#color-search {
+  flex: 1;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+#color-amount {
+  width: 60px;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+#add-color-btn {
+  padding: 8px 12px;
+  background-color: #333;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+#add-color-btn:hover {
+  background-color: #555;
+}
+
+/* Uncategorized Row */
+.uncategorized-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-top: 1px solid #ddd;
+  border-bottom: 1px solid #ddd;
+}
+
+.uncategorized-row label {
+  font-weight: bold;
+  color: #333;
+}
+
+.uncategorized-row input {
+  width: 70px;
+  padding: 6px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+/* Dynamic Added Color List Container */
+#added-colors-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 5px;
+}
+
+/* Container & 2-Column Split */
+#register-piece-container {
+  max-width: 900px;
+  margin: 30px auto;
+  background-color: white;
+  padding: 30px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+}
+
+.piece-registration-layout {
+  display: flex;
+  gap: 30px;
+  align-items: flex-start;
+}
+
+#register-piece-form {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 15px;
+}
+
+/* Right Column: Color Tracker */
+#color-quantities-section {
+  flex: 1;
+  background-color: #f9f9f9;
+  padding: 20px;
+  border: 1px solid #eee;
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+#color-quantities-section h3 {
+  margin-top: 0;
+  margin-bottom: 5px;
+}
+
+/* Color Search Input Row */
+.color-search-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.color-swatch {
+  width: 32px;
+  height: 32px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  background-color: #eee;
+  flex-shrink: 0;
+}
+
+#color-search {
+  flex: 1;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+#color-amount {
+  width: 60px;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+#add-color-btn {
+  padding: 8px 12px;
+  background-color: #333;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+#add-color-btn:hover {
+  background-color: #555;
+}
+
+/* Uncategorized Row */
+.uncategorized-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 0;
+  border-top: 1px solid #ddd;
+  border-bottom: 1px solid #ddd;
+}
+
+.uncategorized-row label {
+  font-weight: bold;
+  color: #333;
+}
+
+.uncategorized-row input {
+  width: 70px;
+  padding: 6px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+/* Dynamic Added Color List Container */
+#added-colors-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 5px;
+}
+
+/* Header alignment for return button */
+header {
+  position: relative;
+  padding: 0 30px;
+}
+
+.header-return-btn {
+  position: absolute;
+  right: 30px;
+  background-color: #555;
+  color: white;
+  padding: 8px 16px;
+  border-radius: 4px;
+  text-decoration: none;
+  font-size: 14px;
+  transition: background-color 0.2s;
+}
+
+.header-return-btn:hover {
+  background-color: #777;
+}
+
+/* Header logout button */
+.header-logout-btn {
+  position: absolute;
+  right: 30px;
+  background-color: #555;
+  color: white;
+  padding: 8px 16px;
+  border-radius: 4px;
+  text-decoration: none;
+  font-size: 14px;
+  transition: background-color 0.2s;
+}
+
+.header-logout-btn:hover {
+  background-color: #777;
+}

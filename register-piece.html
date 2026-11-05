@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BrickBox - Piece Registration</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<header>
+  <h1>BrickBox</h1>
+  <a href="inventory.html" class="header-return-btn">Return to Inventory</a>
+</header>
+
+<main>
+  <div id="register-piece-container">
+    <h2>Piece Registration</h2>
+
+    <!-- Search bar for Rebrickable database lookup -->
+    <div id="search-section">
+      <label for="piece-search">Search Rebrickable Database</label>
+      <div class="search-bar-wrapper">
+        <input type="text" id="piece-search" placeholder="Enter part name or design ID...">
+        <button type="button" id="search-btn">Search</button>
+      </div>
+    </div>
+
+    <!-- 2-Column Split Layout -->
+    <div class="piece-registration-layout">
+
+      <!-- LEFT COLUMN: Form Fields -->
+      <form id="register-piece-form">
+        <div class="form-group">
+          <label for="system">System</label>
+          <input type="text" id="system" name="system" required>
+        </div>
+
+        <div class="form-group">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" required>
+        </div>
+
+        <div class="form-group">
+          <label for="design-id">Design ID</label>
+          <input type="text" id="design-id" name="design_id" required>
+        </div>
+
+        <div class="form-group">
+          <label for="type">Type</label>
+          <input type="text" id="type" name="type" required>
+        </div>
+
+        <div class="form-group">
+          <label for="category">Category</label>
+          <input type="text" id="category" name="category" required>
+        </div>
+
+        <div class="form-group">
+          <label for="subcategory">Subcategory</label>
+          <input type="text" id="subcategory" name="subcategory" required>
+        </div>
+
+        <div class="form-group">
+          <label for="alias">Alias (Optional)</label>
+          <input type="text" id="alias" name="alias">
+        </div>
+
+        <div class="form-group">
+          <label for="comments">Comments (Optional)</label>
+          <textarea id="comments" name="comments" rows="3"></textarea>
+        </div>
+
+        <button type="submit" class="action-button">Save Piece</button>
+      </form>
+
+      <!-- RIGHT COLUMN: Quantities by Color -->
+      <div id="color-quantities-section">
+        <h3>Amounts by Color</h3>
+
+        <!-- Color Search Row with Preview Square and Quantity -->
+        <div class="color-search-wrapper">
+          <div id="color-sample-box" class="color-swatch"></div>
+          <input type="text" id="color-search" placeholder="Search Lego colors..." list="lego-colors-list">
+          <datalist id="lego-colors-list">
+            <!-- Dynamically populated Lego colors -->
+          </datalist>
+          <input type="number" id="color-amount" min="0" placeholder="Qty">
+          <button type="button" id="add-color-btn">+</button>
+        </div>
+
+        <!-- Added Color Items Container (Displays Color Swatch & Amount only) -->
+        <div id="added-colors-list">
+          <!-- Dynamically added color items will populate here -->
+        </div>
+
+        <!-- Uncategorized Quantity Row -->
+        <div class="uncategorized-row">
+          <label for="uncategorized-amount">Uncategorized</label>
+          <input type="number" id="uncategorized-amount" name="uncategorized_amount" min="0" value="0">
+        </div>
+      </div>
+
+    </div>
+  </div>
+</main>
+
+</body>
+</html>
