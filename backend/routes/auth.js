@@ -11,7 +11,7 @@ function makeToken(user) {
   return jwt.sign(
     { id: user.id, username: user.username },
     process.env.JWT_SECRET,
-    { expiresIn: "2h" }
+    { expiresIn: "8h" }
   );
 }
 
