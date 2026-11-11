@@ -6,106 +6,158 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>BrickBox - Piece Registration</title>
   <link rel="stylesheet" href="css/style.css">
+  <!-- theme.css: page background and banner colors, shared by every page -->
+  <link rel="stylesheet" href="css/theme.css">
+  <!-- brickbox.css: color swatches and the "No image" placeholder -->
+  <link rel="stylesheet" href="css/brickbox.css">
+  <link rel="stylesheet" href="css/register-piece.css">
 </head>
 
 <body>
 
-<header>
-  <h1>BrickBox</h1>
-  <a href="inventory.html" class="header-return-btn">Return to Inventory</a>
+<!-- Banner (rounded), same as the inventory's: Account Settings on the left,
+     title and greeting in the middle, Log out on the right -->
+<header class="centered-header">
+  <!-- WEEK 2: Account Settings. Until then, shown grayed out and does nothing. -->
+  <button type="button" id="account-settings-btn" class="banner-button banner-button-left"
+          aria-disabled="true" title="Coming soon">Account Settings</button>
+  <h1>Your BrickBox Inventory</h1>
+  <p id="greeting" class="header-greeting"></p>
+  <button type="button" id="logout-btn" class="banner-button banner-button-right">Log out</button>
 </header>
 
-<main>
-  <div id="register-piece-container">
-    <h2>Piece Registration</h2>
+<!-- Page layout (no box around it; everything sits on the page background):
+     left area:  page title, search bar, then three columns:
+                 piece picture | piece fields | Alias, Comments, buttons
+     right area: Amounts by Color panel (scrolls when there are many colors)
+     Phones: one column, with the color panel last -->
+<main class="piece-page">
 
-    <!-- Search bar for Rebrickable database lookup -->
-    <div id="search-section">
-      <label for="piece-search">Search Rebrickable Database</label>
-      <div class="search-bar-wrapper">
-        <input type="text" id="piece-search" placeholder="Enter part name or design ID...">
-        <button type="button" id="search-btn">Search</button>
+  <h2 id="page-title" class="page-title">Piece Registration</h2>
+
+  <!-- Shown when a box can't be opened (edit mode) -->
+  <p id="page-error" class="form-error" role="alert"></p>
+
+  <div class="piece-layout" id="piece-layout">
+
+    <!-- ===== LEFT AREA ===== -->
+    <div class="piece-left">
+
+      <!-- Search bar for the piece catalog (hidden in edit mode).
+           Results open as a dropdown list under the bar. -->
+      <div id="search-section" class="piece-search">
+        <label for="piece-search" class="visually-hidden">Search pieces by name or design ID</label>
+        <input type="text" id="piece-search" class="piece-search-input"
+               placeholder="Search pieces by name or design ID" maxlength="100" autocomplete="off">
+        <p id="search-status" class="search-status" role="status"></p>
+        <ul id="search-results" class="search-results">
+          <!-- Search results are added here by js/register-piece.js -->
+        </ul>
       </div>
-    </div>
 
-    <!-- 2-Column Split Layout -->
-    <div class="piece-registration-layout">
+      <form id="register-piece-form" class="piece-form">
 
-      <!-- LEFT COLUMN: Form Fields -->
-      <form id="register-piece-form">
-        <div class="form-group">
-          <label for="system">System</label>
-          <input type="text" id="system" name="system" required>
+        <!-- Column 1: picture of the chosen piece -->
+        <div id="piece-preview" class="piece-preview">
+          <div class="image-placeholder">No piece selected</div>
         </div>
 
-        <div class="form-group">
-          <label for="name">Name</label>
-          <input type="text" id="name" name="name" required>
+        <!-- Column 2: piece fields, filled from the catalog and locked (the catalog is shared) -->
+        <div class="piece-fields">
+          <div class="form-group">
+            <label for="system">System</label>
+            <input type="text" id="system" name="system" class="locked" readonly>
+          </div>
+
+          <div class="form-group">
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" class="locked" readonly>
+          </div>
+
+          <div class="form-group">
+            <label for="design-id">Design ID</label>
+            <input type="text" id="design-id" name="design_id" class="locked" readonly>
+          </div>
+
+          <!-- WEEK 2: Type is not filled yet -->
+          <div class="form-group">
+            <label for="type">Type</label>
+            <input type="text" id="type" name="type" class="locked" readonly
+                   placeholder="Not available yet">
+          </div>
+
+          <div class="form-group">
+            <label for="category">Category</label>
+            <input type="text" id="category" name="category" class="locked" readonly>
+          </div>
+
+          <!-- WEEK 2: Subcategory is not filled yet -->
+          <div class="form-group">
+            <label for="subcategory">Subcategory</label>
+            <input type="text" id="subcategory" name="subcategory" class="locked" readonly
+                   placeholder="Not available yet">
+          </div>
         </div>
 
-        <div class="form-group">
-          <label for="design-id">Design ID</label>
-          <input type="text" id="design-id" name="design_id" required>
+        <!-- Column 3: the user's own fields, messages and buttons -->
+        <div class="piece-notes">
+          <div class="form-group">
+            <label for="alias">Alias (optional, max 50 characters)</label>
+            <input type="text" id="alias" name="alias" maxlength="50">
+          </div>
+
+          <div class="form-group">
+            <label for="comments">Comments (optional, max 500 characters)</label>
+            <textarea id="comments" name="comments" rows="5" maxlength="500"></textarea>
+          </div>
+
+          <!-- Error messages appear here (e.g. "You already have this piece. Open that box") -->
+          <p id="form-error" class="form-error" role="alert"></p>
+
+          <!-- Save Piece (round), Back to Inventory, Delete Piece (edit mode only) -->
+          <div class="form-buttons">
+            <button type="submit" id="save-btn" class="save-button">Save Piece</button>
+            <button type="button" id="back-btn" class="page-button">Back to Inventory</button>
+            <button type="button" id="delete-btn" class="page-button delete-button" hidden>Delete Piece</button>
+          </div>
         </div>
 
-        <div class="form-group">
-          <label for="type">Type</label>
-          <input type="text" id="type" name="type" required>
-        </div>
-
-        <div class="form-group">
-          <label for="category">Category</label>
-          <input type="text" id="category" name="category" required>
-        </div>
-
-        <div class="form-group">
-          <label for="subcategory">Subcategory</label>
-          <input type="text" id="subcategory" name="subcategory" required>
-        </div>
-
-        <div class="form-group">
-          <label for="alias">Alias (Optional)</label>
-          <input type="text" id="alias" name="alias">
-        </div>
-
-        <div class="form-group">
-          <label for="comments">Comments (Optional)</label>
-          <textarea id="comments" name="comments" rows="3"></textarea>
-        </div>
-
-        <button type="submit" class="action-button">Save Piece</button>
       </form>
+    </div>
 
-      <!-- RIGHT COLUMN: Quantities by Color -->
-      <div id="color-quantities-section">
-        <h3>Amounts by Color</h3>
+    <!-- ===== RIGHT AREA: Amounts by Color (rounded panel) ===== -->
+    <section id="color-quantities-section" class="color-panel" aria-labelledby="colors-title">
+      <h3 id="colors-title">Amounts by Color</h3>
 
-        <!-- Color Search Row with Preview Square and Quantity -->
-        <div class="color-search-wrapper">
-          <div id="color-sample-box" class="color-swatch"></div>
-          <input type="text" id="color-search" placeholder="Search Lego colors..." list="lego-colors-list">
-          <datalist id="lego-colors-list">
-            <!-- Dynamically populated Lego colors -->
-          </datalist>
-          <input type="number" id="color-amount" min="0" placeholder="Qty">
-          <button type="button" id="add-color-btn">+</button>
-        </div>
-
-        <!-- Added Color Items Container (Displays Color Swatch & Amount only) -->
-        <div id="added-colors-list">
-          <!-- Dynamically added color items will populate here -->
-        </div>
-
-        <!-- Uncategorized Quantity Row -->
-        <div class="uncategorized-row">
-          <label for="uncategorized-amount">Uncategorized</label>
-          <input type="number" id="uncategorized-amount" name="uncategorized_amount" min="0" value="0">
-        </div>
+      <!-- Preview square (shows the color being typed), color search, amount, round + -->
+      <div class="color-search-wrapper">
+        <div id="color-sample-box" class="color-swatch" aria-hidden="true"></div>
+        <label for="color-search" class="visually-hidden">Color</label>
+        <input type="text" id="color-search" placeholder="Search Lego colors..."
+               list="lego-colors-list" autocomplete="off">
+        <datalist id="lego-colors-list">
+          <!-- Filled with all colors by js/register-piece.js (Uncategorized first) -->
+        </datalist>
+        <label for="color-amount" class="visually-hidden">Amount</label>
+        <input type="number" id="color-amount" min="1" max="99999" step="1" placeholder="Qty">
+        <button type="button" id="add-color-btn" aria-label="Add color">+</button>
       </div>
 
-    </div>
+      <p id="color-error" class="form-error" role="alert"></p>
+
+      <!-- The added colors, in two columns: swatch, color name, amount.
+           Setting an amount to 0 removes that color. -->
+      <ul id="added-colors-list" class="added-colors-list"></ul>
+      <p id="no-colors-message" class="no-colors-message">No colors added yet.</p>
+    </section>
+
   </div>
 </main>
+
+<!-- Order matters: auth.js first, then api.js (uses auth.js), then this page's script -->
+<script src="js/auth.js"></script>
+<script src="js/api.js"></script>
+<script src="js/register-piece.js"></script>
 
 </body>
 </html>

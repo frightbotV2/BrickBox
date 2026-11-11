@@ -1,0 +1,191 @@
+/* home.css - the main page (index.html).
+   Left column: User Login (rounded), Legal info (sharp).
+   Right column: Welcome (sharp), Sample Boxes (rounded).
+   Colors, shapes and main sizes: theme.css. */
+
+/* ---------- Layout ---------- */
+
+/* Two columns that fill the window under the banner. In each column the first panel
+   sits at the top and the second at the bottom, with free space between them. */
+#main-content {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: 3fr 5fr;
+  gap: 1.25rem;
+  min-height: calc(100vh - var(--banner-height) - var(--page-gap));
+  padding: 1rem var(--page-gap);
+}
+
+.home-left,
+.home-right {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1rem;
+  min-width: 0; /* lets the right column stay narrow even though the moving row inside is very wide */
+}
+
+/* Phones and narrow windows: one column in this order: Login, Welcome, Sample Boxes, Legal info */
+@media (max-width: 800px) {
+  #main-content {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .home-left,
+  .home-right {
+    display: contents; /* the panels inside are placed as if the columns weren't there */
+  }
+
+  #login { order: 1; }
+  #welcome { order: 2; }
+  #sample-boxes { order: 3; }
+  #legal-info { order: 4; }
+}
+
+/* ---------- User Login (rounded) ---------- */
+
+#login {
+  padding: 20px;
+  border-radius: var(--radius-rounded);
+  background: var(--login-bg);
+}
+
+#login h2 {
+  margin: 0 0 1rem;
+}
+
+/* Fields on the left, round Login button on the right */
+.login-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.login-fields {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+#login input {
+  padding: 10px;
+}
+
+.login-button {
+  flex-shrink: 0;
+  width: var(--login-button-size);
+  height: var(--login-button-size);
+  border: none;
+  border-radius: 50%;
+  background-color: var(--button-bg);
+  color: var(--button-text);
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.login-button:hover {
+  background-color: var(--button-hover);
+}
+
+/* Create Account and Forgot Password, side by side */
+.login-links {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.outline-button {
+  flex: 1;
+  padding: 8px 10px;
+  border: 1px solid currentColor;
+  border-radius: var(--button-radius);
+  background: transparent;
+  color: var(--link-text);
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.outline-button:not([aria-disabled="true"]):hover {
+  background-color: rgba(0, 0, 0, 0.08);
+}
+
+/* Coming soon (Forgot Password): gray text and border */
+.outline-button[aria-disabled="true"] {
+  color: var(--coming-soon-text);
+  cursor: not-allowed;
+}
+
+/* ---------- Legal info (sharp) ---------- */
+
+#legal-info {
+  padding: 12px 16px;
+  border-radius: var(--radius-sharp);
+  background: var(--legal-bg);
+  font-size: 0.8rem;
+}
+
+#legal-info p {
+  margin: 0.25rem 0;
+}
+
+#legal-info a {
+  color: var(--link-text);
+}
+
+/* ---------- Welcome (sharp) ---------- */
+
+#welcome {
+  padding: 20px;
+  border-radius: var(--radius-sharp);
+  background: var(--welcome-bg);
+}
+
+#welcome h2 {
+  margin-top: 0;
+}
+
+/* ---------- Sample Boxes (rounded) ---------- */
+
+#sample-boxes {
+  min-height: 240px; /* room for the title and one row of boxes */
+  padding: 1rem 0 1.25rem;
+  border-radius: var(--radius-rounded);
+  background: var(--samples-bg);
+  color: var(--panel-text);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+#sample-boxes h2 {
+  margin: 0 1.25rem 0.75rem;
+}
+
+/* The window the row moves through: anything outside it is hidden */
+.samples-viewport {
+  overflow: hidden;
+}
+
+/* The row of boxes. Its movement and speed are set in js/samples.js (SPEED_PX_PER_SECOND). */
+.samples-track {
+  display: flex;
+  width: max-content;
+  will-change: transform; /* slide the row as one layer instead of redrawing it (smoother) */
+}
+
+/* margin-right (not "gap") keeps every repeated set the same width, so the loop is seamless */
+.samples-track .brick-box {
+  flex: 0 0 var(--box-width-detailed);
+  margin-right: 1rem;
+}
+
+/* Less motion requested by the visitor's system: no movement, scroll by hand instead */
+@media (prefers-reduced-motion: reduce) {
+  .samples-viewport {
+    overflow-x: auto;
+  }
+}

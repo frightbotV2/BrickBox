@@ -1,0 +1,128 @@
+/* =====================================================================
+   theme.css - THE CONTROL PANEL
+   Every color, shape and main size of the site, by part. Change a value here
+   and it changes everywhere that part appears. No other file has typed-in colors.
+
+   Which file styles what (layout and spacing):
+     style.css           every page: background, banner, panels, buttons, text fields,
+                         pop-ups, "coming soon" items, 404 message
+     home.css            main page: Login, Legal info, Welcome, Sample Boxes
+     inventory.css       inventory: toolbar (search, filter, view switch, total, +), grid
+     register-piece.css  add/edit page: piece search, form, colors
+     brickbox.css        the brick boxes (crates), swatches, "No image" placeholder
+   ===================================================================== */
+
+:root {
+  /* ---------- Text ---------- */
+  --font-main: Arial, Helvetica, sans-serif;
+  --page-text: #f2f6fb;          /* text sitting directly on the page background */
+  --panel-text: #222222;         /* text inside panels and pop-ups */
+  --label-text: #333333;         /* form labels (bold) */
+  --muted-text: #555555;         /* secondary text: design IDs in results, "No colors added yet" */
+  --link-text: #333333;          /* links and outlined buttons in panels */
+  --error-text: inherit;         /* form error messages ("inherit" = same as the text around them) */
+  --coming-soon-text: #777777;   /* "coming soon" items on light backgrounds (Forgot Password...) */
+  --coming-soon-on-dark: #999999;/* "coming soon" items on the banner (Account Settings) */
+
+  /* ---------- Shapes ---------- */
+  --radius-rounded: 12px;        /* rounded parts: banner, Login, Sample Boxes, piece form, pop-ups,
+                                    Search, Filter */
+  --radius-sharp: 0;             /* sharp parts: Welcome, Legal info, banner squares,
+                                    Detailed/Compact, Total Pieces, add/edit page fields */
+  --radius-small: 8px;           /* small rounded buttons: Back to Inventory, Delete Piece */
+  --page-gap: 0.5rem;            /* space between the window edge and the banner/content */
+
+  /* ---------- Page background (a soft diagonal gradient) ---------- */
+  --page-top: #3b5068;
+  --page-bottom: #283a4f;
+
+  /* ---------- Banner (top of every page) ---------- */
+  --banner-bg: #333333;
+  --banner-text: #ffffff;
+  --banner-height: 120px;
+  --banner-title-size: 32px;
+  --banner-button-bg: #555555;   /* square buttons: Account Settings, Return to Inventory, Log out */
+  --banner-button-hover: #777777;
+  --banner-button-text: #ffffff;
+  --banner-button-size: 72px;
+
+  /* ---------- Panels (all share border; backgrounds per panel) ---------- */
+  --panel-border: #cccccc;
+  --login-bg: #a6c5e8;           /* main page: User Login */
+  --legal-bg: #a6c5e8;           /* main page: Legal info */
+  --welcome-bg: #5484bc;         /* main page: Welcome */
+  --samples-bg: #ffffff;         /* main page: Sample Boxes */
+  --colors-section-bg: #f9f9f9;  /* add/edit page: "Amounts by Color" */
+  --colors-section-border: #eeeeee;
+  --message-bg: #ffffff;         /* 404 page: the message box */
+
+  /* ---------- Buttons ---------- */
+  --button-bg: #333333;          /* dark buttons: Login, Register, Filter, +, Save Piece */
+  --button-hover: #555555;
+  --button-text: #ffffff;
+  --button-radius: 4px;
+  --login-button-size: 84px;     /* the round Login button (about the height of both fields) */
+  --save-button-size: 84px;      /* the round Save Piece button (add/edit page) */
+  --add-color-size: 36px;        /* the round + in Amounts by Color */
+  --danger-bg: #cc0000;          /* Delete Piece */
+  --danger-border: #aa0000;
+  --danger-text: #ffffff;
+
+  /* ---------- Text fields ---------- */
+  --input-border: #cccccc;
+  --input-radius: 4px;
+  --field-bg: #ffffff;           /* text fields */
+  --locked-bg: #eeeeee;          /* fields filled from the catalog (can't be edited) */
+  --locked-text: #444444;
+
+  /* ---------- Pop-ups (Create Account, Filter) ---------- */
+  --popup-bg: #ffffff;
+  --popup-backdrop: rgba(0, 0, 0, 0.6);   /* the dimmed page behind a pop-up */
+
+  /* ---------- Inventory toolbar (stays at the top while scrolling) ---------- */
+  --toolbar-bg: #2f4359;
+  --toolbar-height: 44px;        /* height of every item in the toolbar */
+  --search-bg: #ffffff;
+  --search-text: #222222;
+  --toggle-bg: #ffffff;          /* Detailed / Compact */
+  --toggle-text: #777777;        /* the view that isn't selected */
+  --toggle-active-bg: #333333;   /* the selected view */
+  --toggle-active-text: #ffffff;
+  --total-bg: #ffffff;           /* Total Pieces */
+  --total-text: #222222;
+
+  /* ---------- Add/edit page ---------- */
+  --piece-search-height: 40px;   /* the search bar (the results drop down right under it) */
+  --piece-image-size: 180px;     /* the piece picture */
+  --preview-bg: #ffffff;         /* behind the piece picture */
+  --dropdown-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);   /* under the search results */
+  --result-bg: #ffffff;
+  --result-border: #999999;
+  --result-hover-bg: #f2f2f2;
+  --result-hover-border: #000000;
+
+  /* ---------- Brick boxes (crates) ---------- */
+  --crate-line: #333333;         /* outlines */
+  --crate-face: #f6efe0;         /* front of the crate */
+  --crate-side: #d8ccb2;         /* 3D side */
+  --crate-sheet: #fffdf8;        /* color sheet, badge, image frame, piece data */
+  --crate-tag: #fff3c9;          /* tag (alias and comments) */
+  --crate-text: #222222;
+  --box-width-detailed: 216px;   /* box sizes (height follows automatically) */
+  --box-width-compact: 152px;
+
+  /* ---------- Color swatches and picture placeholder ---------- */
+  --swatch-border: #333333;
+  --swatch-unknown: #bbbbbb;     /* Uncategorized ("?") */
+  --swatch-empty: #eeeeee;       /* add/edit page: color preview before a color is chosen */
+  --placeholder-bg: #dddddd;     /* "No image" */
+  --placeholder-text: #555555;
+}
+
+/* ---------- Phones (screens up to 600px wide) ---------- */
+@media (max-width: 600px) {
+  :root {
+    --banner-title-size: 22px;
+    --banner-button-size: 56px;
+  }
+}

@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en">
- 
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,87 +8,124 @@
   <!-- TODO: write the real description -->
   <meta name="description" content="Lorem ipsum dolor sit amet, consectetur adipiscing elit.">
   <link rel="stylesheet" href="css/style.css">
+  <!-- theme.css: page background and banner colors, shared by every page -->
+  <link rel="stylesheet" href="css/theme.css">
+  <!-- home.css: this page's layout (Login, Legal info, Welcome, Sample Boxes); brickbox.css: the sample boxes -->
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/brickbox.css">
 </head>
- 
+
 <body>
 <header>
   <h1>BrickBox</h1>
 </header>
- 
-<main>
-  <div id="main-content">
- 
-    <section id="login">
-      <h2>User Login</h2>
- 
+
+<!-- Page layout:
+     left column:  User Login, Legal info
+     right column: Welcome (greeting and site description), Sample Boxes
+     Phones: one column (Login, Welcome, Sample Boxes, Legal info) -->
+<main id="main-content">
+
+  <!-- ===== LEFT COLUMN ===== -->
+  <div class="home-left">
+
+    <!-- User Login (rounded panel) -->
+    <section id="login" aria-labelledby="login-title">
+      <h2 id="login-title">User Login</h2>
+
       <form id="login-form">
-        <label for="username">Username</label>
-        <input type="text" id="username" name="username" placeholder="Enter username"
-               autocomplete="username" required>
- 
-        <label for="password">Password</label>
-        <input type="password" id="password" name="password" placeholder="Enter password"
-               autocomplete="current-password" required>
- 
+        <!-- Fields on the left, round Login button on the right -->
+        <div class="login-row">
+          <div class="login-fields">
+            <!-- The labels are for screen readers; the fields show their names as hint text -->
+            <label for="username" class="visually-hidden">Username</label>
+            <input type="text" id="username" name="username" placeholder="Username"
+                   autocomplete="username" required>
+
+            <label for="password" class="visually-hidden">Password</label>
+            <input type="password" id="password" name="password" placeholder="Password"
+                   autocomplete="current-password" required>
+          </div>
+
+          <button type="submit" class="login-button">Login</button>
+        </div>
+
         <!-- Error messages appear here -->
         <p id="login-error" class="form-error" role="alert"></p>
- 
-        <button type="submit">Login</button>
       </form>
- 
+
+      <!-- Create Account and Forgot Password, side by side -->
       <div class="login-links">
-        <a href="#" id="open-register">Create New Account</a>
-        <!-- WEEK 2: Forgot Password. Until then, no clickable link. -->
-        <span class="coming-soon">Forgot Password? (coming soon)</span>
+        <button type="button" id="open-register" class="outline-button">Create Account</button>
+        <!-- WEEK 2: Forgot Password. Until then, shown grayed out and does nothing. -->
+        <button type="button" class="outline-button" aria-disabled="true"
+                title="Coming soon">Forgot Password</button>
       </div>
     </section>
- 
-    <section id="welcome">
-      <h2>Welcome</h2>
+
+    <!-- Legal info (sharp corners) -->
+    <section id="legal-info" aria-label="Legal information">
+      <p>Piece data and images courtesy of
+         <a href="https://rebrickable.com" target="_blank" rel="noopener">Rebrickable</a>.</p>
+      <p>LEGO&reg; is a trademark of the LEGO Group of companies, which does not sponsor,
+         authorize or endorse this site.</p>
+    </section>
+
+  </div>
+
+  <!-- ===== RIGHT COLUMN ===== -->
+  <div class="home-right">
+
+    <!-- Greeting and site description (sharp corners) -->
+    <section id="welcome" aria-labelledby="welcome-title">
+      <h2 id="welcome-title">Welcome</h2>
       <!-- TODO: write the real welcome text -->
       <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor
          incididunt ut labore et dolore magna aliqua.</p>
     </section>
- 
+
+    <!-- Sample Boxes (rounded panel): a scrolling row of example brick boxes (js/samples.js) -->
+    <section id="sample-boxes" aria-labelledby="sample-boxes-title">
+      <h2 id="sample-boxes-title">Sample Boxes</h2>
+      <div class="samples-viewport">
+        <div class="samples-track" id="samples-track"></div>
+      </div>
+    </section>
+
   </div>
- 
-  <!-- Hidden until it has content (empty section would look unfinished in the demo)
-  <section id="carousel">
-    <h2>Featured Pieces</h2>
-  </section>
-  -->
+
 </main>
- 
+
 <dialog id="register-popup">
- 
+
   <h2>Create Account</h2>
- 
+
   <form id="register-form">
- 
+
     <label for="new-username">Username</label>
     <input type="text" id="new-username" name="username" autocomplete="username" required>
- 
+
     <label for="new-email">Email</label>
     <input type="email" id="new-email" name="email" autocomplete="email" required>
- 
+
     <label for="new-password">Password (at least 8 characters)</label>
     <input type="password" id="new-password" name="password" autocomplete="new-password"
            minlength="8" required>
- 
+
     <label for="confirm-password">Confirm Password</label>
     <input type="password" id="confirm-password" name="confirm-password"
            autocomplete="new-password" required>
- 
+
     <!-- Error messages appear here -->
     <p id="register-error" class="form-error" role="alert"></p>
- 
+
     <button type="submit">Register</button>
     <button type="button" id="close-register">Cancel</button>
- 
+
   </form>
- 
+
 </dialog>
- 
+
 <!-- WEEK 2: Forgot Password popup. Kept here so it can be switched back on.
 <dialog id="forgot-password-popup">
   <h2>Forgot Password?</h2>
@@ -102,11 +139,14 @@
   </form>
 </dialog>
 -->
- 
+
 <!-- Order matters: auth.js first, then api.js (uses auth.js), then this page's script -->
 <script src="js/auth.js"></script>
 <script src="js/api.js"></script>
 <script src="js/index.js"></script>
- 
+<!-- The sample boxes: brickbox.js builds the boxes, samples.js fills and scrolls the row -->
+<script src="js/brickbox.js"></script>
+<script src="js/samples.js"></script>
+
 </body>
 </html>

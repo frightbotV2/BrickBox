@@ -6,22 +6,80 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>BrickBox - Inventory</title>
   <link rel="stylesheet" href="css/style.css">
+  <!-- theme.css: page background and banner colors, shared by every page -->
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/inventory.css">
+  <!-- brickbox.css: the look of the brick boxes -->
+  <link rel="stylesheet" href="css/brickbox.css">
 </head>
 
 <body>
 
-<header>
-  <h1>BrickBox</h1>
-  <a href="index.html" class="header-logout-btn">Logout</a>
+
+<!-- Banner (rounded): Account Settings on the left, title and greeting in the middle,
+     Log out on the right. It scrolls away with the page. -->
+<header class="centered-header">
+  <!-- WEEK 2: Account Settings. Until then, shown grayed out and does nothing. -->
+  <button type="button" id="account-settings-btn" class="banner-button banner-button-left"
+          aria-disabled="true" title="Coming soon">Account Settings</button>
+
+  <h1>Your BrickBox Inventory</h1>
+  <p id="greeting" class="header-greeting"></p>
+
+  <button type="button" id="logout-btn" class="banner-button banner-button-right">Log out</button>
 </header>
 
 <main>
-  <div id="inventory-list">
-    <!-- BrickBox containers for piece types will go here later -->
+
+  <!-- Toolbar: stays at the top of the window while scrolling.
+       Search, Filter, Detailed/Compact, Total Pieces, + (add a piece) -->
+  <div class="inventory-toolbar">
+    <label for="inventory-search" class="visually-hidden">Search your inventory</label>
+    <input type="search" id="inventory-search" class="toolbar-search"
+           placeholder="Search your inventory" maxlength="100" autocomplete="off">
+
+    <button type="button" id="filter-btn" class="toolbar-button">Filter</button>
+
+    <!-- One button: each click switches between the two views; the current one is highlighted -->
+    <button type="button" id="view-toggle" class="view-toggle" aria-label="Switch view">
+      <span class="view-option" data-view="detailed">Detailed</span>
+      <span class="view-separator" aria-hidden="true">/</span>
+      <span class="view-option" data-view="compact">Compact</span>
+    </button>
+
+    <!-- Sum of all amounts in the boxes shown (follows search and filter) -->
+    <div class="total-pieces" aria-live="polite">
+      <span class="total-pieces-label">Total Pieces</span>
+      <span id="total-pieces" class="total-pieces-number">0</span>
+    </div>
+
+    <a href="register-piece.html" class="add-button" aria-label="Add a piece" title="Add a piece">+</a>
   </div>
 
-  <a href="register-piece.html" class="fab-button" aria-label="Register New Piece">+</a>
+  <!-- Empty-inventory, no-results and error messages appear here -->
+  <p id="inventory-message" class="inventory-message" role="status"></p>
+
+  <div id="inventory-list">
+    <!-- Brick boxes are added here by js/inventory.js -->
+  </div>
+
 </main>
+
+<!-- Filter pop-up. WEEK 2: the filter conditions (system, sort order...). For now it only opens and closes. -->
+<dialog id="filter-popup" aria-labelledby="filter-title">
+  <h2 id="filter-title">Filter</h2>
+  <p class="coming-soon-text">Filter options coming soon.</p>
+  <div class="popup-buttons">
+    <button type="button" id="close-filter">Close</button>
+  </div>
+</dialog>
+
+<!-- Order matters: auth.js first, then api.js (uses auth.js), brickbox.js (builds the boxes),
+     then this page's script -->
+<script src="js/auth.js"></script>
+<script src="js/api.js"></script>
+<script src="js/brickbox.js"></script>
+<script src="js/inventory.js"></script>
 
 </body>
 </html>

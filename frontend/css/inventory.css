@@ -1,0 +1,169 @@
+/* inventory.css - the inventory page: the toolbar (Search, Filter, Detailed/Compact,
+   Total Pieces, +) and the grid of boxes.
+   The banner is in style.css, the boxes in brickbox.css.
+   Colors, shapes and main sizes: theme.css. */
+
+/* ---------- Toolbar (stays at the top of the window while scrolling) ---------- */
+
+.inventory-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem var(--page-gap);
+  background: var(--toolbar-bg);
+}
+
+/* All toolbar items share the same height */
+.toolbar-search,
+.toolbar-button,
+.view-toggle,
+.total-pieces,
+.add-button {
+  box-sizing: border-box;
+  height: var(--toolbar-height);
+  font-family: inherit;
+}
+
+/* Search (rounded) */
+.toolbar-search {
+  width: min(360px, 100%);
+  padding: 0 1rem;
+  border: 1px solid var(--input-border);
+  border-radius: var(--radius-rounded);
+  background: var(--search-bg);
+  color: var(--search-text);
+  font-size: 1rem;
+}
+
+/* Filter (rounded) */
+.toolbar-button {
+  padding: 0 1.25rem;
+  border: none;
+  border-radius: var(--radius-rounded);
+  background-color: var(--button-bg);
+  color: var(--button-text);
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.toolbar-button:hover {
+  background-color: var(--button-hover);
+}
+
+/* Detailed / Compact (sharp): one button, the current view highlighted */
+.view-toggle {
+  display: flex;
+  align-items: stretch;
+  padding: 0;
+  border: 1px solid var(--toggle-active-bg);
+  border-radius: var(--radius-sharp);
+  background: var(--toggle-bg);
+  color: var(--toggle-text);
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.view-option {
+  display: flex;
+  align-items: center;
+  padding: 0 0.75rem;
+}
+
+.view-option.active {
+  background: var(--toggle-active-bg);
+  color: var(--toggle-active-text);
+  font-weight: bold;
+}
+
+.view-separator {
+  display: flex;
+  align-items: center;
+  padding: 0 0.15rem;
+}
+
+/* Total Pieces (sharp) */
+.total-pieces {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-width: var(--toolbar-height);
+  padding: 0 0.6rem;
+  border-radius: var(--radius-sharp);
+  background: var(--total-bg);
+  color: var(--total-text);
+  line-height: 1.1;
+}
+
+.total-pieces-label {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+}
+
+.total-pieces-number {
+  font-size: 1rem;
+  font-weight: bold;
+}
+
+/* + add a piece (round) */
+.add-button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: var(--toolbar-height);
+  border-radius: 50%;
+  background-color: var(--button-bg);
+  color: var(--button-text);
+  font-size: 28px;
+  line-height: 1;
+  text-decoration: none;
+  transition: background-color 0.2s, transform 0.2s;
+}
+
+.add-button:hover {
+  background-color: var(--button-hover);
+  transform: scale(1.05);
+}
+
+/* Phones: Search on its own line, the other items in a row under it */
+@media (max-width: 600px) {
+  .toolbar-search {
+    width: 100%;
+  }
+}
+
+/* ---------- Messages ---------- */
+
+/* "No pieces yet", "No pieces match your search", errors (takes no space when empty) */
+.inventory-message {
+  margin: 1rem;
+  text-align: center;
+}
+
+.inventory-message:empty {
+  display: none;
+}
+
+/* ---------- Grid of boxes ---------- */
+
+/* As many fixed-size boxes per row as fit, centered.
+   min(100%, ...) lets a box shrink on screens narrower than one box. */
+#inventory-list {
+  display: grid;
+  justify-content: center;
+  gap: 1rem;
+  padding: 0.25rem 1rem 1rem;
+}
+
+#inventory-list.view-detailed {
+  grid-template-columns: repeat(auto-fill, min(100%, var(--box-width-detailed)));
+}
+
+#inventory-list.view-compact {
+  grid-template-columns: repeat(auto-fill, min(100%, var(--box-width-compact)));
+}

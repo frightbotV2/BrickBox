@@ -1,0 +1,409 @@
+/* register-piece.css - the add/edit page.
+   Left area: page title, search bar (results drop down under it), then three columns:
+              picture | piece fields | Alias, Comments, buttons.
+   Right area: Amounts by Color panel (rounded); the colors scroll inside it.
+   No box around the page: labels are light text on the page background.
+   The banner is in style.css; swatches and the "No image" placeholder in brickbox.css.
+   Colors, shapes and main sizes: theme.css. */
+
+/* ---------- Page layout ---------- */
+
+.piece-page {
+  box-sizing: border-box;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 1rem var(--page-gap);
+}
+
+.page-title {
+  margin: 0 0 0.75rem;
+  color: var(--page-text);
+}
+
+/* Left area and color panel side by side, the same height */
+.piece-layout {
+  display: flex;
+  align-items: stretch;
+  gap: 1.5rem;
+}
+
+.piece-left {
+  flex: 3;
+  min-width: 0;
+}
+
+/* ---------- Search bar (sharp) with the results dropping down under it ---------- */
+
+.piece-search {
+  position: relative;
+  margin-bottom: 1rem;
+}
+
+.piece-search-input {
+  box-sizing: border-box;
+  width: 100%;
+  height: var(--piece-search-height);
+  padding: 0 12px;
+  border-radius: var(--radius-sharp);
+  background: var(--field-bg);
+  font-size: 1rem;
+}
+
+/* "Showing 10 of N results", "Selected: ..." */
+.search-status {
+  margin: 0.35rem 0 0;
+  color: var(--page-text);
+  font-size: 0.9rem;
+}
+
+.search-status:empty {
+  display: none;
+}
+
+/* The dropdown: floats over the fields, right under the search bar */
+.search-results {
+  position: absolute;
+  top: var(--piece-search-height);
+  left: 0;
+  right: 0;
+  z-index: 20;
+  max-height: 360px;
+  overflow-y: auto;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: var(--result-bg);
+  box-shadow: var(--dropdown-shadow);
+}
+
+.search-results:empty {
+  display: none;
+}
+
+/* One result: picture, name, design ID */
+.search-result {
+  display: grid;
+  grid-template-columns: 48px 1fr auto;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.35rem 0.5rem;
+  border: none;
+  border-bottom: 1px solid var(--result-border);
+  background: var(--result-bg);
+  color: var(--panel-text);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.search-result:hover,
+.search-result:focus-visible {
+  background: var(--result-hover-bg);
+  outline: 1px solid var(--result-hover-border);
+}
+
+.result-image {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  font-size: 0.6rem;
+}
+
+.result-design-id {
+  color: var(--muted-text);
+  font-size: 0.85rem;
+}
+
+/* ---------- The form: three columns ---------- */
+
+.piece-form {
+  display: grid;
+  grid-template-columns: auto minmax(160px, 1fr) minmax(200px, 1fr);
+  align-items: start;
+  gap: 1.25rem;
+}
+
+/* Column 1: picture of the chosen piece (sharp square) */
+.piece-preview {
+  box-sizing: border-box;
+  width: var(--piece-image-size);
+  height: var(--piece-image-size);
+  border: 1px solid var(--panel-border);
+  background: var(--preview-bg);
+}
+
+.preview-image,
+.piece-preview > .image-placeholder {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Columns 2 and 3 */
+.piece-fields,
+.piece-notes {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* A label with its field under it */
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.form-group label {
+  color: var(--page-text);
+  font-size: 14px;
+  font-weight: bold;
+}
+
+/* Fields (sharp) */
+.form-group input,
+.form-group textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 8px;
+  border-radius: var(--radius-sharp);
+  background: var(--field-bg);
+  font-family: inherit;
+}
+
+.form-group textarea {
+  resize: vertical;
+}
+
+/* Fields filled from the catalog: can't be edited */
+input.locked {
+  background: var(--locked-bg);
+  color: var(--locked-text);
+  cursor: not-allowed;
+}
+
+/* Messages above the buttons ("You already have this piece. Open that box") */
+.piece-notes .form-error {
+  margin: 0;
+}
+
+.piece-notes .form-error a {
+  color: var(--page-text);
+}
+
+/* ---------- Buttons: Save Piece (round), Back to Inventory, Delete Piece ---------- */
+
+.form-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 0.25rem;
+}
+
+.save-button {
+  flex-shrink: 0;
+  width: var(--save-button-size);
+  height: var(--save-button-size);
+  border: none;
+  border-radius: 50%;
+  background-color: var(--button-bg);
+  color: var(--button-text);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: bold;
+  line-height: 1.15;
+  cursor: pointer;
+}
+
+.save-button:hover {
+  background-color: var(--button-hover);
+}
+
+/* Back to Inventory and Delete Piece (small, rounded, outlined) */
+.page-button {
+  padding: 8px 14px;
+  border: 1px solid var(--page-text);
+  border-radius: var(--radius-small);
+  background: transparent;
+  color: var(--page-text);
+  font-family: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.page-button:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+.delete-button {
+  border-color: var(--danger-border);
+  background: var(--danger-bg);
+  color: var(--danger-text);
+}
+
+.delete-button:hover {
+  background: var(--danger-border);
+}
+
+/* ---------- Amounts by Color (rounded panel) ---------- */
+
+/* "contain: size" makes the panel take its height from the left area instead of from
+   its colors; when the colors don't fit, the list scrolls inside the panel */
+.color-panel {
+  flex: 2;
+  min-width: 300px;
+  contain: size;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  padding: 16px;
+  border: 1px solid var(--colors-section-border);
+  border-radius: var(--radius-rounded);
+  background: var(--colors-section-bg);
+  color: var(--panel-text);
+}
+
+.color-panel h3 {
+  margin: 0 0 10px;
+  text-align: center;
+}
+
+/* The row: preview square, color search, amount, round + */
+.color-search-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Shows the color being typed */
+#color-sample-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--swatch-border);
+  border-radius: var(--radius-sharp);
+  background-color: var(--swatch-empty);
+  font-weight: bold;
+}
+
+#color-search {
+  flex: 1;
+  min-width: 0; /* may shrink on narrow screens, so the row fits */
+  padding: 8px;
+  border-radius: var(--radius-sharp);
+}
+
+#color-amount {
+  width: 5rem;
+  padding: 8px;
+  border-radius: var(--radius-sharp);
+}
+
+#add-color-btn {
+  flex-shrink: 0;
+  width: var(--add-color-size);
+  height: var(--add-color-size);
+  padding: 0;
+  border-radius: 50%;
+  font-size: 20px;
+  line-height: 1;
+}
+
+.color-panel .form-error {
+  margin: 8px 0 0;
+}
+
+.color-panel .form-error:empty {
+  display: none;
+}
+
+/* The added colors in two columns: swatch, name, amount. Scrolls when they don't fit. */
+.added-colors-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-content: start;
+  gap: 8px 14px;
+  margin: 12px 0 0;
+  padding: 0 4px 0 0;
+  list-style: none;
+}
+
+/* No colors yet: the list takes no space, so "No colors added yet" sits under the color row */
+.added-colors-list:empty {
+  display: none;
+}
+
+.added-color-row {
+  display: grid;
+  grid-template-columns: auto 1fr 4.5rem;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.added-color-row .swatch {
+  width: 22px;
+  height: 22px;
+  border-radius: var(--radius-sharp);
+}
+
+.added-color-name {
+  overflow: hidden;
+  padding: 4px 6px;
+  border: 1px solid var(--input-border);
+  background: var(--field-bg);
+  font-size: 0.85rem;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.added-color-amount {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 4px 6px;
+  border: 1px solid var(--input-border);
+  border-radius: var(--radius-sharp);
+}
+
+.no-colors-message {
+  margin: 12px 0 0;
+  color: var(--muted-text);
+  font-style: italic;
+}
+
+/* ---------- Narrower screens ---------- */
+
+/* Tablets and small laptops: the color panel goes under the form */
+@media (max-width: 1000px) {
+  .piece-layout {
+    flex-direction: column;
+  }
+
+  .color-panel {
+    contain: none;
+    min-width: 0;
+  }
+
+  .added-colors-list {
+    max-height: 320px;
+  }
+}
+
+/* Phones: one column (picture, fields, Alias and Comments, buttons, then colors) */
+@media (max-width: 700px) {
+  .piece-form {
+    grid-template-columns: 1fr;
+  }
+
+  .added-colors-list {
+    grid-template-columns: 1fr;
+  }
+}
