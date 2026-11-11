@@ -1,3 +1,17 @@
+// =====================================================================
+// routes/auth.js - creating accounts and logging in.
+// (Not to be confused with middleware/auth.js, the login check.)
+//
+// Routes (all under /api/auth):
+//   POST /register   create an account   { username, email, password }
+//   POST /login      log in               { username, password } -> { token, username }
+//   GET  /me         who am I             (needs a valid token)
+//
+// Rules: username 3-30 characters, valid email, password 8-72 characters,
+//        username and email must not be in use already.
+// The token holds { id, username } and is valid for 8 hours.
+// =====================================================================
+
 const express = require("express");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
@@ -5,6 +19,8 @@ const db = require("../db");
 const requireAuth = require("../middleware/auth");
 
 const router = express.Router();
+
+// ---------- Helpers ----------
 
 // Creates a signed token that contains the user's id and username
 function makeToken(user) {
@@ -15,12 +31,22 @@ function makeToken(user) {
   );
 }
 
+// True if every value given is a piece of text (a string)
+function allText(...values) {
+  return values.every((value) => typeof value === "string");
+}
+
+// ---------- Routes ----------
+
 // POST /api/auth/register
 router.post("/register", async (req, res) => {
   const { username, email, password } = req.body ?? {};
 
   if (!username || !email || !password) {
     return res.status(400).json({ error: "Username, email and password are required" });
+  }
+  if (!allText(username, email, password)) {
+    return res.status(400).json({ error: "Username, email and password must be text" });
   }
   if (username.trim().length < 3 || username.trim().length > 30) {
     return res.status(400).json({ error: "Username must be 3 to 30 characters" });
@@ -54,6 +80,9 @@ router.post("/login", async (req, res) => {
 
   if (!username || !password) {
     return res.status(400).json({ error: "Username and password are required" });
+  }
+  if (!allText(username, password)) {
+    return res.status(400).json({ error: "Username and password must be text" });
   }
 
   try {

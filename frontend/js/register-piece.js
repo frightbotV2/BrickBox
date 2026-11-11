@@ -1,16 +1,22 @@
+// =====================================================================
 // register-piece.js - the add / edit page.
 //   register-piece.html        -> add mode: search a piece, add colors, save
 //   register-piece.html?id=N   -> edit mode: open box N, change colors/alias/comments, save or delete
-// Needs auth.js and api.js loaded first.
+// Needs auth.js, api.js and common.js loaded first.
+//
+// Sections (in order):
+//   Page state                what the user has chosen so far
+//   Elements                  the parts of the page this script changes
+//   Piece picture and fields
+//   Part search               (add mode) search the catalog, choose a piece
+//   Colors                    add colors, change amounts (0 removes a color)
+//   Save and delete
+//   Edit mode                 load an existing box
+//   Start                     what runs when the page opens
+// =====================================================================
 
 // Logged out? Go to the login page.
 requireLogin();
-
-const MAX_QUANTITY = 99999;
-const SEARCH_DELAY_MS = 300;
-const UNCATEGORIZED_ID = -1;
-const NO_COLOR_ID = 9999;        // "[No Color/Any Color]"
-const DEFAULT_IMAGE_COLOR = 71;  // Light Bluish Gray
 
 // Edit mode if the address has ?id=...
 const editId = new URLSearchParams(window.location.search).get("id");
@@ -20,6 +26,7 @@ const isEditMode = editId !== null;
 
 let selectedPartId = null;        // add mode: the chosen catalog piece
 let selectedPartNum = null;       // its design ID (for the picture)
+let previewUrl = null;            // address of the picture shown now (so it's only replaced when it changes)
 const colorsByName = new Map();   // "red" -> { id, name, rgb }
 // Colors in this box: color id -> { color: { id, name, rgb }, quantity }.
 // A Map keeps the order colors were added in.
@@ -51,66 +58,24 @@ const colorError = byId("color-error");
 const colorList = byId("added-colors-list");
 const noColorsMessage = byId("no-colors-message");
 
-// ---------- Helpers ----------
-
-// Creates an element with a class and (optional) text. textContent, never innerHTML.
-function el(tag, className, text) {
-  const element = document.createElement(tag);
-  if (className) element.className = className;
-  if (text !== undefined) element.textContent = text;
-  return element;
-}
-
-// TODO week 2: share this with js/inventory.js instead of repeating it.
-// Rebrickable picture address, built from a color id and the design ID.
-function imageUrl(partNum, colorId) {
-  return `https://cdn.rebrickable.com/media/parts/ldraw/${colorId}/${encodeURIComponent(partNum)}.png`;
-}
-
-// A picture that turns into the "No image" placeholder if it can't be loaded
-function makeImage(src, alt, className) {
-  const img = document.createElement("img");
-  img.className = className;
-  img.src = src;
-  img.alt = alt;
-  img.loading = "lazy";
-  img.addEventListener(
-    "error",
-    () => img.replaceWith(el("div", className + " image-placeholder", "No image")),
-    { once: true }
-  );
-  return img;
-}
-
-// Colors a square: the color's hex code, or gray "?" for Uncategorized, or empty
-function paintSwatch(square, color) {
-  square.textContent = "";
-  square.style.backgroundColor = "";
-  square.title = "";
-  if (!color) return;
-  if (color.id === UNCATEGORIZED_ID || !color.rgb) {
-    square.style.backgroundColor = "var(--swatch-unknown)"; // color set in css/theme.css
-    square.textContent = "?";
-  } else {
-    square.style.backgroundColor = "#" + color.rgb;
-  }
-  square.title = color.name;
-}
+// ---------- Piece picture and fields ----------
 
 // The first added color that has a real picture (not Uncategorized / No Color)
 function firstRealColorId() {
   for (const id of addedColors.keys()) {
-    if (id !== UNCATEGORIZED_ID && id !== NO_COLOR_ID) return id;
+    if (isRealColor(id)) return id;
   }
-  return DEFAULT_IMAGE_COLOR;
+  return DEFAULT_IMAGE_COLOR_ID;
 }
 
-// Shows the chosen piece's picture, in the box's first color
+// Shows the chosen piece's picture, in the box's first color.
+// Only replaced when the address changes, so the same picture isn't requested again.
 function updatePreview() {
   if (!selectedPartNum) return;
-  preview.replaceChildren(
-    makeImage(imageUrl(selectedPartNum, firstRealColorId()), byId("name").value, "preview-image")
-  );
+  const url = pieceImageUrl(selectedPartNum, firstRealColorId());
+  if (url === previewUrl) return;
+  previewUrl = url;
+  preview.replaceChildren(makeImage(url, byId("name").value, "preview-image"));
 }
 
 // Fills the locked piece fields from catalog / box data
@@ -146,7 +111,7 @@ async function searchParts() {
       searchStatus.textContent = "No pieces found.";
     } else if (data.total > data.results.length) {
       searchStatus.textContent =
-        `Showing ${data.results.length} of ${data.total.toLocaleString("en-US")} results. Refine your search.`;
+        `Showing ${data.results.length} of ${formatNumber(data.total)} results. Refine your search.`;
     } else {
       searchStatus.textContent = `Showing ${data.total} result${data.total === 1 ? "" : "s"}.`;
     }
@@ -163,7 +128,7 @@ function makeSearchResult(part) {
   const button = el("button", "search-result");
   button.type = "button";
   button.append(
-    makeImage(imageUrl(part.part_num, DEFAULT_IMAGE_COLOR), part.name, "result-image"),
+    makeImage(pieceImageUrl(part.part_num, DEFAULT_IMAGE_COLOR_ID), part.name, "result-image"),
     el("span", "result-name", part.name),
     el("span", "result-design-id", "Design ID: " + part.part_num)
   );
@@ -182,16 +147,11 @@ function selectPart(part) {
 }
 
 // Runs after a short pause in typing, or right away with Enter
-let searchTimer;
-searchInput.addEventListener("input", () => {
-  clearTimeout(searchTimer);
-  searchTimer = setTimeout(searchParts, SEARCH_DELAY_MS);
-});
+const searchPartsNow = searchWhileTyping(searchInput, searchParts);
 searchInput.addEventListener("keydown", (event) => {
   if (event.key === "Enter") {
     event.preventDefault();
-    clearTimeout(searchTimer);
-    searchParts();
+    searchPartsNow();
   }
 });
 
@@ -309,7 +269,7 @@ function removeColor(id) {
   renderColors();
 }
 
-// ---------- Save, cancel, delete ----------
+// ---------- Save and delete ----------
 
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
@@ -399,8 +359,7 @@ async function loadBox() {
 
 // ---------- Start ----------
 
-byId("greeting").textContent = "Hi, " + getUsername();
-byId("logout-btn").addEventListener("click", logout);
+setupBanner();
 
 if (isLoggedIn()) {
   loadColors();

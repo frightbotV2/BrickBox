@@ -1,19 +1,32 @@
+// =====================================================================
+// routes/parts.js - searching the piece catalog (the "parts" table, 64,955 pieces).
+//
+// Routes (all under /api/parts, login required):
+//   GET /search?q=text   -> { total, results }
+//       results: the first 10 pieces whose name or design ID contains the text
+//       total:   how many match in total (for "Showing 10 of N results")
+//       Order:   exact design ID first, then design IDs starting with the text,
+//                then shorter names first.
+// =====================================================================
+
 const express = require("express");
 const db = require("../db");
 const requireAuth = require("../middleware/auth");
+const { escapeLike } = require("../utils/sql");
 
 const router = express.Router();
 
 // Every route in this file requires a logged-in user.
 router.use(requireAuth);
 
+// ---------- Settings ----------
+
 // How many pieces one search returns
 const MAX_RESULTS = 10;
 
+// ---------- Routes ----------
+
 // GET /api/parts/search?q=text
-// -> { total, results } : the first 10 catalog pieces whose name or design ID contains the text,
-//    plus how many match in total (for "Showing 10 of N results").
-// Order: exact design ID first, then design IDs starting with the text, then shorter names first.
 router.get("/search", async (req, res) => {
   const q = (req.query.q || "").trim();
   if (!q) {
@@ -23,8 +36,7 @@ router.get("/search", async (req, res) => {
     return res.status(400).json({ error: "Search text is too long (max 100 characters)" });
   }
 
-  // % and _ are wildcards in LIKE, so escape them to search for them literally
-  const safe = q.replace(/[\\%_]/g, "\\$&");
+  const safe = escapeLike(q);
   const contains = `%${safe}%`;
   const startsWith = `${safe}%`;
 

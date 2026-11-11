@@ -8,7 +8,7 @@
   <!-- TODO: write the real description -->
   <meta name="description" content="Lorem ipsum dolor sit amet, consectetur adipiscing elit.">
   <link rel="stylesheet" href="css/style.css">
-  <!-- theme.css: page background and banner colors, shared by every page -->
+  <!-- theme.css: every color, shape and main size of the site, shared by every page -->
   <link rel="stylesheet" href="css/theme.css">
   <!-- home.css: this page's layout (Login, Legal info, Welcome, Sample Boxes); brickbox.css: the sample boxes -->
   <link rel="stylesheet" href="css/home.css">
@@ -140,12 +140,14 @@
 </dialog>
 -->
 
-<!-- Order matters: auth.js first, then api.js (uses auth.js), then this page's script -->
+<!-- Order matters: shared scripts first (auth.js, api.js, common.js), then brickbox.js,
+     then this page's scripts. index.js: login and create account.
+     samples.js: fills and scrolls the Sample Boxes row (boxes built by brickbox.js). -->
 <script src="js/auth.js"></script>
 <script src="js/api.js"></script>
-<script src="js/index.js"></script>
-<!-- The sample boxes: brickbox.js builds the boxes, samples.js fills and scrolls the row -->
+<script src="js/common.js"></script>
 <script src="js/brickbox.js"></script>
+<script src="js/index.js"></script>
 <script src="js/samples.js"></script>
 
 </body>

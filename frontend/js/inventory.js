@@ -1,11 +1,22 @@
-// inventory.js - the inventory page: banner, toolbar (search, filter, Detailed/Compact,
-// total pieces) and the brick box grid.
-// Needs auth.js, api.js and brickbox.js loaded first.
+// =====================================================================
+// inventory.js - the inventory page (the FRONTEND file).
+// (Not to be confused with backend/routes/inventory.js, the server side.)
+// Needs auth.js, api.js, common.js and brickbox.js loaded first.
+//
+// Sections (in order):
+//   Settings and elements
+//   Detailed / Compact switch   remembered in this browser
+//   Drawing the boxes           the grid and Total Pieces
+//   Filter pop-up               (only opens and closes for now)
+//   Loading and searching       gets the boxes from the server
+//   Start                       what runs when the page opens
+// =====================================================================
 
 // Logged out? Go to the login page.
 requireLogin();
 
-const SEARCH_DELAY_MS = 300;      // wait this long after the last keystroke before searching
+// ---------- Settings and elements ----------
+
 const VIEW_KEY = "brickbox_view"; // remembers Detailed / Compact in this browser
 
 const list = document.getElementById("inventory-list");
@@ -15,13 +26,7 @@ const viewToggle = document.getElementById("view-toggle");
 const totalPieces = document.getElementById("total-pieces");
 const filterPopup = document.getElementById("filter-popup");
 
-// ---------- Header ----------
-
-document.getElementById("greeting").textContent = "Hi, " + getUsername();
-document.getElementById("logout-btn").addEventListener("click", logout);
-
-// ---------- Brick boxes ----------
-// Each box is built by js/brickbox.js (BrickBox.makeBox); its look is in css/brickbox.css.
+let currentItems = []; // last loaded boxes, so switching views doesn't reload them
 
 // ---------- Detailed / Compact switch ----------
 
@@ -35,7 +40,6 @@ function loadView() {
 }
 
 let currentView = loadView();
-let currentItems = []; // last loaded boxes, so switching views doesn't reload them
 
 function setView(view) {
   currentView = view;
@@ -53,20 +57,20 @@ function setView(view) {
   renderBoxes();
 }
 
-// Draws the boxes and updates Total Pieces (the sum of every amount in the boxes shown)
-function renderBoxes() {
-  list.replaceChildren(...currentItems.map((item) => BrickBox.makeBox(item, currentView)));
-  const total = currentItems.reduce(
-    (sum, item) => sum + item.colors.reduce((boxSum, c) => boxSum + c.quantity, 0),
-    0
-  );
-  totalPieces.textContent = total.toLocaleString("en-US");
-}
-
 // Each click switches to the other view
 viewToggle.addEventListener("click", () => {
   setView(currentView === "detailed" ? "compact" : "detailed");
 });
+
+// ---------- Drawing the boxes ----------
+// Each box is built by js/brickbox.js (BrickBox.makeBox); its look is in css/brickbox.css.
+
+// Draws the boxes and updates Total Pieces (the sum of every amount in the boxes shown)
+function renderBoxes() {
+  list.replaceChildren(...currentItems.map((item) => BrickBox.makeBox(item, currentView)));
+  const total = currentItems.reduce((sum, item) => sum + sumQuantities(item.colors), 0);
+  totalPieces.textContent = formatNumber(total);
+}
 
 // ---------- Filter pop-up ----------
 // WEEK 2: the filter conditions. For now the pop-up only opens and closes (Esc also closes it).
@@ -107,11 +111,11 @@ async function loadInventory() {
 }
 
 // Search runs automatically after a short pause in typing
-let searchTimer;
-searchInput.addEventListener("input", () => {
-  clearTimeout(searchTimer);
-  searchTimer = setTimeout(loadInventory, SEARCH_DELAY_MS);
-});
+searchWhileTyping(searchInput, loadInventory);
+
+// ---------- Start ----------
+
+setupBanner();
 
 if (isLoggedIn()) {
   setView(currentView); // applies the remembered view to the buttons and the grid

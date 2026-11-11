@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>BrickBox - Piece Registration</title>
   <link rel="stylesheet" href="css/style.css">
-  <!-- theme.css: page background and banner colors, shared by every page -->
+  <!-- theme.css: every color, shape and main size of the site, shared by every page -->
   <link rel="stylesheet" href="css/theme.css">
   <!-- brickbox.css: color swatches and the "No image" placeholder -->
   <link rel="stylesheet" href="css/brickbox.css">
@@ -154,9 +154,10 @@
   </div>
 </main>
 
-<!-- Order matters: auth.js first, then api.js (uses auth.js), then this page's script -->
+<!-- Order matters: shared scripts first (auth.js, api.js, common.js), then this page's script -->
 <script src="js/auth.js"></script>
 <script src="js/api.js"></script>
+<script src="js/common.js"></script>
 <script src="js/register-piece.js"></script>
 
 </body>

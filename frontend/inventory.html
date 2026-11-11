@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>BrickBox - Inventory</title>
   <link rel="stylesheet" href="css/style.css">
-  <!-- theme.css: page background and banner colors, shared by every page -->
+  <!-- theme.css: every color, shape and main size of the site, shared by every page -->
   <link rel="stylesheet" href="css/theme.css">
   <link rel="stylesheet" href="css/inventory.css">
   <!-- brickbox.css: the look of the brick boxes -->
@@ -74,10 +74,11 @@
   </div>
 </dialog>
 
-<!-- Order matters: auth.js first, then api.js (uses auth.js), brickbox.js (builds the boxes),
-     then this page's script -->
+<!-- Order matters: shared scripts first (auth.js, api.js, common.js), then brickbox.js
+     (builds the boxes), then this page's script -->
 <script src="js/auth.js"></script>
 <script src="js/api.js"></script>
+<script src="js/common.js"></script>
 <script src="js/brickbox.js"></script>
 <script src="js/inventory.js"></script>
 

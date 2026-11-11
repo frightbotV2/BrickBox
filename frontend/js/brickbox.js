@@ -1,9 +1,11 @@
+// =====================================================================
 // brickbox.js - builds brick boxes (crates). Used by the inventory and the main page's sample boxes.
 // Its look (sizes, positions, colors) is in css/brickbox.css.
+// Needs common.js loaded first (el, formatNumber, makeImage, paintSwatch, pieceImageUrl,
+// isRealColor, sumQuantities, DEFAULT_IMAGE_COLOR_ID).
 //
 // Use:  BrickBox.makeBox(item, "detailed" | "compact")             -> a box that opens the piece
 //       BrickBox.makeBox(item, "detailed", { link: false })         -> a box that opens nothing
-//       BrickBox.imageUrlFor(item)                                  -> the box's picture address
 // "item" has the same shape the server sends for one inventory box:
 //   { id, name, part_num, part_system, category_name, image_url, alias, comments,
 //     colors: [{ color_id, color_name, rgb, quantity }] }
@@ -26,11 +28,10 @@
 //
 // Everything is wrapped in one object (BrickBox), like a Java class with one public
 // static method, so its helper names can't clash with the page scripts.
+// =====================================================================
 
 const BrickBox = (() => {
-  const UNCATEGORIZED_ID = -1;
-  const NO_COLOR_ID = 9999;         // "[No Color/Any Color]"
-  const DEFAULT_IMAGE_COLOR = 71;   // Light Bluish Gray, for boxes with only "unknown" colors
+  // ---------- Settings ----------
   const COLOR_SPOTS = { detailed: 8, compact: 3 };
   const SVG_NS = "http://www.w3.org/2000/svg";
   const CRATE_SIZES = { detailed: "0 0 360 230", compact: "0 0 220 170" };
@@ -88,22 +89,8 @@ const BrickBox = (() => {
   document.body.insertAdjacentHTML("afterbegin", CRATE_DRAWINGS);
 
   // ===================================================================
-  // BUILDING ONE BOX
+  // BUILDING ONE BOX (each part of the box has its own function, in the order they appear)
   // ===================================================================
-
-  // Creates an element with a class and (optional) text.
-  // textContent is used, never innerHTML, so text typed by users can't inject HTML.
-  function el(tag, className, text) {
-    const element = document.createElement(tag);
-    if (className) element.className = className;
-    if (text !== undefined) element.textContent = text;
-    return element;
-  }
-
-  // Numbers shown as 1,234 (English interface)
-  function formatNumber(n) {
-    return n.toLocaleString("en-US");
-  }
 
   // The crate drawing behind the box
   function makeOutline(view) {
@@ -117,44 +104,26 @@ const BrickBox = (() => {
     return svg;
   }
 
-  // Image address. Rebrickable's CSV has no image links, so the address is built from
-  // the design ID and the box's first real color (hotlinking is allowed by Rebrickable's terms, 5.2).
+  // The box's picture address: the piece in the box's first real color
+  // (or the address the item already has, like the main page's samples)
   function imageUrlFor(item) {
     if (item.image_url) return item.image_url;
-    const realColor = item.colors.find(
-      (c) => c.color_id !== UNCATEGORIZED_ID && c.color_id !== NO_COLOR_ID
-    );
-    const colorId = realColor ? realColor.color_id : DEFAULT_IMAGE_COLOR;
-    return `https://cdn.rebrickable.com/media/parts/ldraw/${colorId}/${encodeURIComponent(item.part_num)}.png`;
+    const realColor = item.colors.find((c) => isRealColor(c.color_id));
+    const colorId = realColor ? realColor.color_id : DEFAULT_IMAGE_COLOR_ID;
+    return pieceImageUrl(item.part_num, colorId);
   }
 
-  function makeImage(item) {
+  // The picture in its frame ("No image" if it can't be loaded)
+  function makeImageFrame(item) {
     const frame = el("div", "piece-image-frame");
-    const img = document.createElement("img");
-    img.className = "piece-image";
-    img.src = imageUrlFor(item);
-    img.alt = item.name;
-    img.loading = "lazy"; // only load images of boxes that are on screen
-    // No image at that address: show the placeholder instead
-    img.addEventListener(
-      "error",
-      () => img.replaceWith(el("div", "image-placeholder", "No image")),
-      { once: true }
-    );
-    frame.append(img);
+    frame.append(makeImage(imageUrlFor(item), item.name, "piece-image"));
     return frame;
   }
 
-  // Color square. Uncategorized (or a color without a hex code) is a gray square with "?".
+  // Color square for one color of the box
   function makeSwatch(color) {
     const swatch = el("span", "swatch");
-    if (color.color_id === UNCATEGORIZED_ID || !color.rgb) {
-      swatch.classList.add("swatch-unknown");
-      swatch.textContent = "?";
-    } else {
-      swatch.style.backgroundColor = "#" + color.rgb;
-    }
-    swatch.title = color.color_name;
+    paintSwatch(swatch, { id: color.color_id, name: color.color_name, rgb: color.rgb });
     return swatch;
   }
 
@@ -182,8 +151,7 @@ const BrickBox = (() => {
       grid.append(el("li", "color-more", `+${hidden} more`));
     }
 
-    const total = colors.reduce((sum, c) => sum + c.quantity, 0);
-    sheet.append(grid, el("p", "piece-total", "Total: " + formatNumber(total)));
+    sheet.append(grid, el("p", "piece-total", "Total: " + formatNumber(sumQuantities(colors))));
     return sheet;
   }
 
@@ -228,7 +196,7 @@ const BrickBox = (() => {
     box.append(
       makeOutline(view),
       el("span", "system-badge", item.part_system || "Other"),
-      makeImage(item),
+      makeImageFrame(item),
       makeColorSheet(item.colors, view),
       makePieceInfo(item, view)
     );
@@ -238,7 +206,6 @@ const BrickBox = (() => {
     return box;
   }
 
-  // makeBox builds a box; imageUrlFor gives the picture address a box would use
-  // (the main page's samples use it to check which pictures exist)
-  return { makeBox, imageUrlFor };
+  // Only makeBox is public; everything else stays inside BrickBox
+  return { makeBox };
 })();
