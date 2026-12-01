@@ -37,11 +37,11 @@
   --page-bottom: #283a4f;
 
   /* ---------- Banner (top of every page) ---------- */
-  --banner-bg: #333333;
+  --banner-bg: #941e1e;
   --banner-text: #ffffff;
   --banner-height: 120px;
   --banner-title-size: 32px;
-  --banner-button-bg: #555555;   /* square buttons: Account Settings, Return to Inventory, Log out */
+  --banner-button-bg: #060b56;   /* square buttons: Account Settings, Return to Inventory, Log out */
   --banner-button-hover: #777777;
   --banner-button-text: #ffffff;
   --banner-button-size: 72px;
@@ -49,17 +49,17 @@
   /* ---------- Panels (all share border; backgrounds per panel) ---------- */
   --panel-border: #cccccc;
   --login-bg: #a6c5e8;           /* main page: User Login */
-  --legal-bg: #a6c5e8;           /* main page: Legal info */
+  --legal-bg: #92e55b;           /* main page: Legal info */
   --welcome-bg: #5484bc;         /* main page: Welcome */
-  --samples-bg: #ffffff;         /* main page: Sample Boxes */
+  --samples-bg: #14a542;         /* main page: Sample Boxes */
   --colors-section-bg: #f9f9f9;  /* add/edit page: "Amounts by Color" */
   --colors-section-border: #eeeeee;
   --message-bg: #ffffff;         /* 404 page: the message box */
 
   /* ---------- Buttons ---------- */
-  --button-bg: #333333;          /* dark buttons: Login, Register, Filter, +, Save Piece */
+  --button-bg: #e7eaf7;          /* dark buttons: Login, Register, Filter, +, Save Piece */
   --button-hover: #555555;
-  --button-text: #ffffff;
+  --button-text: #000000;
   --button-radius: 4px;
   --login-button-size: 84px;     /* the round Login button (about the height of both fields) */
   --save-button-size: 84px;      /* the round Save Piece button (add/edit page) */
