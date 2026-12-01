@@ -149,6 +149,8 @@ header.centered-header {
 /* Dark buttons */
 #register-form button,
 .popup-buttons button,
+.account-form button,
+.account-action,
 #add-color-btn {
   border: none;
   border-radius: var(--button-radius);
@@ -170,12 +172,13 @@ header.centered-header {
 .form-group input,
 .form-group textarea,
 #color-search,
-#color-amount {
+#color-amount,
+.account-form input {
   border: 1px solid var(--input-border);
   border-radius: var(--input-radius);
 }
 
-/* ---------- Pop-ups (Create Account, Filter; Forgot Password in week 2) ---------- */
+/* ---------- Pop-ups (Create Account, Filter, Account Settings; Forgot Password in week 2) ---------- */
 
 dialog {
   color: var(--panel-text);
@@ -183,8 +186,11 @@ dialog {
 
 #register-popup,
 #filter-popup,
+#account-popup,
 #forgot-password-popup {
-  width: 350px;
+  /* 350px wide, but narrower on phones so the pop-up never sticks out of the screen
+     (80px = the pop-up's own padding and border, plus a little space on both sides) */
+  width: min(350px, calc(100vw - 80px));
   padding: 25px;
   border: 1px solid var(--panel-border);
   border-radius: var(--radius-rounded);
@@ -193,11 +199,13 @@ dialog {
 
 #register-popup::backdrop,
 #filter-popup::backdrop,
+#account-popup::backdrop,
 #forgot-password-popup::backdrop {
   background-color: var(--popup-backdrop);
 }
 
-#filter-popup h2 {
+#filter-popup h2,
+#account-popup h2 {
   margin-top: 0;
 }
 
@@ -223,6 +231,59 @@ dialog {
 .popup-buttons button {
   flex: 1;
   padding: 10px;
+}
+
+/* ---------- Account Settings pop-up (js/account-settings.js) ---------- */
+
+/* Each part separated by a thin line */
+.account-section {
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--panel-border);
+}
+
+/* "Change username" / "Change password" titles */
+.account-section h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.account-form {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 0.75rem;
+}
+
+.account-form input,
+.account-form button,
+.account-action {
+  padding: 10px;
+  font-family: inherit;
+  font-size: 0.95rem;
+}
+
+.account-form button {
+  margin-top: 4px;
+}
+
+.account-action {
+  width: 100%;
+}
+
+/* Delete account (coming soon): gray, no hover */
+.account-action[aria-disabled="true"],
+.account-action[aria-disabled="true"]:hover {
+  background-color: var(--button-bg);
+  color: var(--coming-soon-text);
+}
+
+/* Result or error under a form; takes no space when empty */
+.account-message {
+  margin: 0.4rem 0 0;
+}
+
+.account-message:empty {
+  display: none;
 }
 
 /* ---------- 404 page ---------- */

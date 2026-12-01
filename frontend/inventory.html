@@ -19,9 +19,8 @@
 <!-- Banner (rounded): Account Settings on the left, title and greeting in the middle,
      Log out on the right. It scrolls away with the page. -->
 <header class="centered-header">
-  <!-- WEEK 2: Account Settings. Until then, shown grayed out and does nothing. -->
-  <button type="button" id="account-settings-btn" class="banner-button banner-button-left"
-          aria-disabled="true" title="Coming soon">Account Settings</button>
+  <!-- Opens the Account Settings pop-up (built by js/account-settings.js) -->
+  <button type="button" id="account-settings-btn" class="banner-button banner-button-left">Account Settings</button>
 
   <h1>Your BrickBox Inventory</h1>
   <p id="greeting" class="header-greeting"></p>
@@ -40,10 +39,10 @@
 
     <button type="button" id="filter-btn" class="toolbar-button">Filter</button>
 
-    <!-- One button: each click switches between the two views; the current one is highlighted -->
+    <!-- One button with two halves: each click switches between the two views;
+         the current one is highlighted (green), the other is dark -->
     <button type="button" id="view-toggle" class="view-toggle" aria-label="Switch view">
       <span class="view-option" data-view="detailed">Detailed</span>
-      <span class="view-separator" aria-hidden="true">/</span>
       <span class="view-option" data-view="compact">Compact</span>
     </button>
 
@@ -65,20 +64,52 @@
 
 </main>
 
-<!-- Filter pop-up. WEEK 2: the filter conditions (system, sort order...). For now it only opens and closes. -->
+<!-- Filter pop-up: which systems to show, and the order of the boxes.
+     Changes apply right away (js/inventory.js). The ticks written here are the defaults Reset goes back to. -->
 <dialog id="filter-popup" aria-labelledby="filter-title">
   <h2 id="filter-title">Filter</h2>
-  <p class="coming-soon-text">Filter options coming soon.</p>
+  <form id="filter-form">
+
+    <fieldset class="filter-group">
+      <legend>Show systems</legend>
+      <div class="filter-systems">
+        <label><input type="checkbox" name="system" value="Lego" checked> Lego</label>
+        <label><input type="checkbox" name="system" value="Technic" checked> Technic</label>
+        <label><input type="checkbox" name="system" value="Duplo" checked> Duplo</label>
+        <label><input type="checkbox" name="system" value="Modulex" checked> Modulex</label>
+        <label><input type="checkbox" name="system" value="Other" checked> Other</label>
+      </div>
+    </fieldset>
+
+    <fieldset class="filter-group">
+      <legend>Sort by</legend>
+      <label for="sort-by" class="visually-hidden">Sort by</label>
+      <select id="sort-by" class="filter-select">
+        <option value="name" selected>Name</option>
+        <option value="part_num">Design ID</option>
+        <option value="total">Total pieces</option>
+        <option value="created_at">Date added</option>
+      </select>
+      <!-- The words in the two spans change with the choice above (js/inventory.js) -->
+      <div class="sort-order">
+        <label><input type="radio" name="sort-order" value="asc" checked> <span id="sort-asc-label">A to Z</span></label>
+        <label><input type="radio" name="sort-order" value="desc"> <span id="sort-desc-label">Z to A</span></label>
+      </div>
+    </fieldset>
+
+  </form>
   <div class="popup-buttons">
+    <button type="button" id="reset-filter">Reset</button>
     <button type="button" id="close-filter">Close</button>
   </div>
 </dialog>
 
-<!-- Order matters: shared scripts first (auth.js, api.js, common.js), then brickbox.js
-     (builds the boxes), then this page's script -->
+<!-- Order matters: shared scripts first (auth.js, api.js, common.js), then the Account Settings
+     pop-up, then brickbox.js (builds the boxes), then this page's script -->
 <script src="js/auth.js"></script>
 <script src="js/api.js"></script>
 <script src="js/common.js"></script>
+<script src="js/account-settings.js"></script>
 <script src="js/brickbox.js"></script>
 <script src="js/inventory.js"></script>
 

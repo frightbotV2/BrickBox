@@ -84,10 +84,17 @@
   --toolbar-height: 44px;        /* height of every item in the toolbar */
   --search-bg: #ffffff;
   --search-text: #222222;
-  --toggle-bg: #ffffff;          /* Detailed / Compact */
-  --toggle-text: #777777;        /* the view that isn't selected */
-  --toggle-active-bg: #333333;   /* the selected view */
-  --toggle-active-text: #ffffff;
+  --toggle-bg: #16202b;          /* Detailed / Compact: the view that isn't selected (very dark blue) */
+  --toggle-text: #c8d3df;        /* light gray-blue: readable, but quieter than the selected view */
+  --toggle-text-size: 0.8rem;
+  --toggle-active-bg: #388e3c;   /* the selected view (dark green) */
+  --toggle-active-text: #000000;
+  --toggle-active-text-size: 0.9rem;
+  --toggle-border: #388e3c;      /* outline around the whole switch (same green, ties the halves together) */
+  --toggle-hover-bg: #3a5068;    /* the view that isn't selected, when the mouse is over the switch */
+  --toggle-option-width: 88px;   /* width of each half (both the same, so nothing jumps) */
+  --filter-on-color: #388e3c;    /* outline of the Filter button while some systems are hidden */
+  --filter-on-width: 5px;        /* thickness of that outline */
   --total-bg: #ffffff;           /* Total Pieces */
   --total-text: #222222;
 

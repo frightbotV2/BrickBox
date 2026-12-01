@@ -55,35 +55,44 @@
   background-color: var(--button-hover);
 }
 
-/* Detailed / Compact (sharp): one button, the current view highlighted */
+/* Filter while some systems are hidden: a green outline inside the button (size doesn't change) */
+.toolbar-button.filter-on {
+  box-shadow: inset 0 0 0 var(--filter-on-width) var(--filter-on-color);
+  font-weight: bold;
+}
+
+/* Detailed / Compact (sharp): one button with two halves side by side.
+   The current view is green with black text; the other is dark with smaller light text.
+   Both halves have the same fixed width, so the button doesn't change size when switching. */
 .view-toggle {
   display: flex;
   align-items: stretch;
   padding: 0;
-  border: 1px solid var(--toggle-active-bg);
+  border: 1px solid var(--toggle-border);
   border-radius: var(--radius-sharp);
   background: var(--toggle-bg);
-  color: var(--toggle-text);
-  font-size: 0.9rem;
   cursor: pointer;
 }
 
 .view-option {
   display: flex;
+  justify-content: center;
   align-items: center;
-  padding: 0 0.75rem;
+  width: var(--toggle-option-width);
+  color: var(--toggle-text);
+  font-size: var(--toggle-text-size);
+}
+
+/* Mouse over the switch: the other view lights up a little, to show it can be clicked */
+.view-toggle:hover .view-option:not(.active) {
+  background: var(--toggle-hover-bg);
 }
 
 .view-option.active {
   background: var(--toggle-active-bg);
   color: var(--toggle-active-text);
+  font-size: var(--toggle-active-text-size);
   font-weight: bold;
-}
-
-.view-separator {
-  display: flex;
-  align-items: center;
-  padding: 0 0.15rem;
 }
 
 /* Total Pieces (sharp) */
@@ -135,6 +144,54 @@
   .toolbar-search {
     width: 100%;
   }
+}
+
+/* ---------- Filter pop-up (its frame is styled in style.css, like the other pop-ups) ---------- */
+
+/* "Show systems" and "Sort by": no frame, just a bold title */
+.filter-group {
+  margin: 0 0 1rem;
+  padding: 0;
+  border: none;
+}
+
+.filter-group legend {
+  margin-bottom: 0.5rem;
+  padding: 0;
+  font-weight: bold;
+}
+
+/* The system checkboxes in two columns */
+.filter-systems {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.4rem 1rem;
+}
+
+.filter-systems label,
+.sort-order label {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  cursor: pointer;
+}
+
+.filter-select {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid var(--input-border);
+  border-radius: var(--input-radius);
+  background: var(--field-bg);
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+/* The two order buttons side by side, under the list */
+.sort-order {
+  display: flex;
+  gap: 1.5rem;
+  margin-top: 0.6rem;
 }
 
 /* ---------- Messages ---------- */

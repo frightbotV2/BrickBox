@@ -5,6 +5,7 @@
 // Routes (all under /api/inventory, login required, a user only sees their own boxes):
 //   GET    /          all my boxes
 //   GET    /?q=text   only boxes whose name, alias or design ID contains the text
+//                    (sizes typed without spaces also match names: "2x4" finds "Brick 2 x 4")
 //   GET    /:id       one of my boxes
 //   POST   /          add a box      { part_id, alias, comments, colors }
 //                    409 { error, existing_id } if I already have that piece
@@ -20,7 +21,7 @@
 const express = require("express");
 const db = require("../db");
 const requireAuth = require("../middleware/auth");
-const { escapeLike } = require("../utils/sql");
+const { escapeLike, spaceSizes } = require("../utils/sql");
 
 const router = express.Router();
 
@@ -155,9 +156,10 @@ router.get("/", async (req, res) => {
       if (q.length > 100) {
         return res.status(400).json({ error: "Search text is too long (max 100 characters)" });
       }
-      const pattern = `%${escapeLike(q)}%`;
+      const pattern = `%${escapeLike(q)}%`;                      // alias and design ID: as typed
+      const namePattern = `%${escapeLike(spaceSizes(q))}%`;     // name: "2x4" becomes "2 x 4"
       sql += " AND (p.name LIKE ? OR ii.alias LIKE ? OR p.part_num LIKE ?)";
-      params.push(pattern, pattern, pattern);
+      params.push(namePattern, pattern, pattern);
     }
 
     sql += " ORDER BY p.name";
