@@ -316,7 +316,7 @@ form.addEventListener("submit", async (event) => {
   }
 });
 
-// WEEK 2: ask "Discard your changes?" when something changed
+// Planned: ask "Discard your changes?" when something changed
 byId("back-btn").addEventListener("click", () => {
   window.location.href = "inventory.html";
 });

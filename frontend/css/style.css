@@ -178,7 +178,7 @@ header.centered-header {
   border-radius: var(--input-radius);
 }
 
-/* ---------- Pop-ups (Create Account, Filter, Account Settings; Forgot Password in week 2) ---------- */
+/* ---------- Pop-ups (Create Account, Filter, Account Settings; Forgot Password is planned) ---------- */
 
 dialog {
   color: var(--panel-text);

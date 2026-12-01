@@ -17,10 +17,6 @@
   font-weight: bold;
 }
 
-.swatch-unknown {
-  background: var(--swatch-unknown);
-}
-
 .image-placeholder {
   display: flex;
   align-items: center;

@@ -42,7 +42,7 @@ router.get("/search", async (req, res) => {
   const nameContains = `%${escapeLike(spaceSizes(q))}%`; // for names: "2x4" becomes "2 x 4"
   const startsWith = `${safe}%`;
 
-  // WEEK 2: when hand-entered private pieces exist, also hide other users' private pieces here.
+  // Planned: when hand-entered private pieces exist, also hide other users' private pieces here.
   const where = "WHERE p.name LIKE ? OR p.part_num LIKE ?";
 
   try {
