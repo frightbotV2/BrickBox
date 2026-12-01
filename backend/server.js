@@ -18,13 +18,11 @@ require("dotenv").config();
 
 const path = require("path");
 const express = require("express");
-const cors = require("cors");
 const db = require("./db");
 
 // ---------- Setup ----------
 
 const app = express();
-app.use(cors());
 app.use(express.json()); // reads JSON request bodies into req.body
 
 // ---------- API routes ----------

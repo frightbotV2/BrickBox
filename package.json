@@ -1,24 +1,13 @@
 {
-  "name": " ",
-  "version": "0.0.1",
-  "description": "",
+  "name": "brickbox",
+  "version": "1.0.0",
   "private": true,
-  "keywords": [
-    ""
-  ],
-  "license": "",
-  "author": "",
+  "description": "BrickBox: LEGO(R) piece inventory. The server is in backend/, the website in frontend/. This file only tells hosting services (like Railway) to install and start the server inside backend/.",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "webpack serve --open --config webpack.config.dev.js",
-    "build": "webpack --config webpack.config.prod.js"
+    "build": "npm ci --prefix backend",
+    "start": "npm start --prefix backend"
   },
-  "devDependencies": {
-    "copy-webpack-plugin": "^11.0.0",
-    "html-webpack-plugin": "^5.6.0",
-    "webpack": "^5.91.0",
-    "webpack-cli": "^5.1.4",
-    "webpack-dev-server": "^5.0.4",
-    "webpack-merge": "^5.10.0"
+  "engines": {
+    "node": ">=20"
   }
 }
