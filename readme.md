@@ -142,7 +142,7 @@ BrickBox/                            main folder
 
 ## Live Demo
 
-[LIVE URL]
+https://brickbox.up.railway.app/
 
 Hosted on Railway. Every push to the `main` branch redeploys the site automatically.
 
