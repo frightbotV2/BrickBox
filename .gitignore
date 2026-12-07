@@ -1,9 +1,7 @@
-# Include your project-specific ignores in this file
-# Read about how to use .gitignore: https://help.github.com/articles/ignoring-files
-# Useful .gitignore templates: https://github.com/github/gitignore
+# Files and folders Git must never upload to GitHub.
+# This file sits in the main BrickBox folder, so it covers the whole project.
 node_modules
-dist
-.cache
+.env
 .idea/
 *.iml
 Rebrickable cvs files/

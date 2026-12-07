@@ -1,7 +1,0 @@
-# Files and folders Git must never upload to GitHub.
-# This file sits in the main BrickBox folder, so it covers the whole project.
-node_modules
-.env
-.idea/
-*.iml
-Rebrickable cvs files/
